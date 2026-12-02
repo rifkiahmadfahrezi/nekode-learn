@@ -1,0 +1,20 @@
+{
+  "nodes": [
+    { "id": "server", "x": 100, "y": 110, "kind": "server", "label": "Server" },
+    { "id": "html", "x": 300, "y": 110, "kind": "data", "label": "HTML" },
+    { "id": "screen", "x": 520, "y": 110, "kind": "browser", "label": { "id": "Layar", "en": "Screen" } },
+    { "id": "bundle", "x": 300, "y": 330, "kind": "code", "label": "JS bundle" },
+    { "id": "render", "x": 520, "y": 330, "kind": "core", "label": "Render" },
+    { "id": "api", "x": 710, "y": 220, "kind": "server", "label": "API" }
+  ],
+  "edges": [["server","html"],["html","screen"],["server","bundle"],["bundle","render"],["render","screen"],["render","api"]],
+  "steps": [
+    { "on": ["server","html"], "flow": ["server>html"], "tag": { "html": "<div id=\"root\">" } },
+    { "on": ["html","screen"], "flow": ["html>screen"], "tag": { "screen": { "id": "layar kosong", "en": "blank page" } } },
+    { "on": ["server","bundle"], "flow": ["server>bundle"], "tag": { "bundle": "app.js 300 KB", "screen": { "id": "layar kosong", "en": "blank page" } } },
+    { "on": ["bundle","render","screen"], "flow": ["bundle>render","render>screen"], "tag": { "render": "createRoot()", "screen": "Loading..." } },
+    { "on": ["render","api"], "flow": ["render>api","api>render"], "tag": { "render": "fetch('/api/posts')", "api": "JSON", "screen": "Loading..." } },
+    { "on": ["render","screen"], "flow": ["render>screen"], "tag": { "screen": { "id": "konten tampil", "en": "content visible" } } },
+    { "on": ["render","api","screen"], "flow": ["render>api","api>render","render>screen"], "tag": { "render": "/posts/2", "screen": { "id": "tanpa reload", "en": "no reload" } } }
+  ]
+}

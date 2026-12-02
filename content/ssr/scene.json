@@ -1,0 +1,20 @@
+{
+  "nodes": [
+    { "id": "user", "x": 100, "y": 110, "kind": "user", "label": { "id": "Pengguna", "en": "User" } },
+    { "id": "server", "x": 300, "y": 110, "kind": "server", "label": "Server" },
+    { "id": "db", "x": 520, "y": 110, "kind": "data", "label": "Database" },
+    { "id": "render", "x": 300, "y": 330, "kind": "core", "label": "Render" },
+    { "id": "html", "x": 520, "y": 330, "kind": "data", "label": "HTML" },
+    { "id": "screen", "x": 710, "y": 220, "kind": "browser", "label": { "id": "Layar", "en": "Screen" } }
+  ],
+  "edges": [["user","server"],["server","db"],["server","render"],["render","html"],["html","screen"]],
+  "steps": [
+    { "on": ["user","server"], "flow": ["user>server"], "tag": { "user": "GET /posts/1" } },
+    { "on": ["server","db"], "flow": ["server>db","db>server"], "tag": { "server": "getPost(1)", "db": "post #1" } },
+    { "on": ["server","render"], "flow": ["server>render"], "tag": { "render": "renderToString()" } },
+    { "on": ["render","html"], "flow": ["render>html"], "tag": { "html": "<h1>Halo SSR</h1>" } },
+    { "on": ["html","screen"], "flow": ["html>screen"], "tag": { "html": "<h1>Halo SSR</h1>", "screen": { "id": "konten tampil", "en": "content visible" } } },
+    { "on": ["screen"], "tag": { "screen": { "id": "belum interaktif", "en": "not interactive yet" } } },
+    { "on": ["user","server","render"], "flow": ["user>server","server>render"], "tag": { "user": "GET /posts/2", "render": { "id": "render lagi", "en": "render again" } } }
+  ]
+}
