@@ -5,14 +5,14 @@ export const UI = {
     search: 'Cari istilah…', filter: 'Saring daftar…', prev: 'Kembali', next: 'Lanjut', play: 'Putar', pause: 'Jeda', replay: 'Ulang',
     step: 'Langkah', of: 'dari', empty: 'Tidak ada istilah yang cocok. Coba kata lain.',
     keysStep: 'pindah langkah', keysPlay: 'putar/jeda', keysFull: 'layar penuh', done: 'Semua istilah selesai', nextTerm: 'Istilah berikutnya',
-    nav: 'Daftar istilah', steps: 'Langkah di istilah ini', dark: 'Mode gelap', github: 'Kode sumber di GitHub', full: 'Layar penuh', exitFull: 'Keluar layar penuh',
+    nav: 'Daftar istilah', steps: 'Langkah di istilah ini', dark: 'Mode gelap', hideNav: 'Sembunyikan daftar istilah', showNav: 'Tampilkan daftar istilah', github: 'Kode sumber di GitHub', full: 'Layar penuh', exitFull: 'Keluar layar penuh',
     cats: { browser: 'Cara kerja browser', render: 'Rendering', network: 'Jaringan', perf: 'Performa' },
   },
   en: {
     search: 'Search terms…', filter: 'Filter list…', prev: 'Back', next: 'Next', play: 'Play', pause: 'Pause', replay: 'Replay',
     step: 'Step', of: 'of', empty: 'No matching terms. Try another word.',
     keysStep: 'move between steps', keysPlay: 'play/pause', keysFull: 'fullscreen', done: 'All terms done', nextTerm: 'Next term',
-    nav: 'Term list', steps: 'Steps in this term', dark: 'Dark mode', github: 'Source code on GitHub', full: 'Fullscreen', exitFull: 'Exit fullscreen',
+    nav: 'Term list', steps: 'Steps in this term', dark: 'Dark mode', hideNav: 'Hide term list', showNav: 'Show term list', github: 'Source code on GitHub', full: 'Fullscreen', exitFull: 'Exit fullscreen',
     cats: { browser: 'How the browser works', render: 'Rendering', network: 'Network', perf: 'Performance' },
   },
 }

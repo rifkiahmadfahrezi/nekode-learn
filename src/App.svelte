@@ -3,6 +3,7 @@
   import Diagram from './Diagram.svelte'
   import { fly } from 'svelte/transition'
   import { expoOut } from 'svelte/easing'
+  import { tick } from 'svelte'
 
   let lang = $state(localStorage.lang || (navigator.language.startsWith('id') ? 'id' : 'en'))
   let hash = $state(location.hash)
@@ -84,6 +85,17 @@
   let dark = $state(sysDark())
   darkMq.addEventListener('change', () => (dark = sysDark()))
   $effect(() => document.documentElement.toggleAttribute('data-dark', dark))
+  // --- sidebar: can be hidden to give the diagram and panel more room; choice is remembered ---
+  let navOpen = $state(localStorage.nav !== 'closed')
+  function flipNav() {
+    const apply = async () => {
+      navOpen = !navOpen
+      localStorage.nav = navOpen ? 'open' : 'closed'
+      await tick()
+    }
+    document.startViewTransition && !still ? document.startViewTransition(apply) : apply()
+  }
+
   function flipTheme() {
     const apply = () => {
       localStorage.theme = document.documentElement.dataset.theme = dark ? 'light' : 'dark'
@@ -117,6 +129,9 @@
 <svelte:document onfullscreenchange={() => (full = !!document.fullscreenElement)} />
 
 <header class="top">
+  <button class="theme" aria-label={navOpen ? u.hideNav : u.showNav} title={navOpen ? u.hideNav : u.showNav} aria-expanded={navOpen} aria-controls="nav" onclick={flipNav}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" />{#if navOpen}<path d="M15 10l-2 2 2 2" />{:else}<path d="M13 10l2 2-2 2" />{/if}</svg>
+  </button>
   <a class="brand" href="#/{list[0].slug}">
     <!-- nekode "Grid Cat" mark, same as ui.nekode.id: tiles follow ink, the cat uses the brand red -->
     <svg width="24" height="28" viewBox="30 14 196 228" aria-hidden="true">
@@ -141,8 +156,8 @@
   </a>
 </header>
 
-<div class="shell">
-  <nav aria-label={u.nav}>
+<div class="shell" class:wide={!navOpen}>
+  <nav id="nav" aria-label={u.nav} hidden={!navOpen}>
     <label class="search"><span class="sr">{u.search}</span><input type="search" placeholder={u.filter} bind:value={q} autocomplete="off" /></label>
     {#each groups as [c, xs]}
       <h2>{u.cats[c]}</h2>
