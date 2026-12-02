@@ -28,6 +28,7 @@ Each term is a short story told on an isometric diagram: press → and watch a r
 | 4 | Hydration | Rendering |
 | 5 | CORS | Network |
 | 6 | Debounce & Throttle | Performance |
+| 7 | List Virtualization | Performance |
 
 Missing a term you'd like to see? [Request it](../../issues/new?template=new_term.yml), or write it yourself (see below).
 

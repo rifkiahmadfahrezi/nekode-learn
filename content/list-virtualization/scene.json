@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    { "id": "data", "x": 400, "y": 100, "kind": "data", "label": { "id": "Data list", "en": "List data" } },
+    { "id": "scroll", "x": 110, "y": 300, "kind": "user", "label": "Scroll" },
+    { "id": "virt", "x": 400, "y": 300, "kind": "core", "label": "Virtualizer" },
+    { "id": "dom", "x": 690, "y": 300, "kind": "browser", "label": "DOM" }
+  ],
+  "edges": [["data","virt"],["scroll","virt"],["virt","dom"],["data","dom"]],
+  "steps": [
+    { "on": ["data"], "tag": { "data": { "id": "10.000 item", "en": "10,000 items" } } },
+    { "on": ["data","dom"], "flow": ["data>dom"], "tag": { "data": { "id": "10.000 item", "en": "10,000 items" }, "dom": { "id": "10.000 <li>", "en": "10,000 <li>" } } },
+    { "on": ["scroll","virt"], "flow": ["scroll>virt"], "tag": { "scroll": "scrollTop: 0", "virt": { "id": "baris 0–11", "en": "rows 0–11" } } },
+    { "on": ["data","virt","dom"], "flow": ["data>virt","virt>dom"], "tag": { "virt": { "id": "baris 0–11", "en": "rows 0–11" }, "dom": "17 <li>" } },
+    { "on": ["scroll","virt","dom"], "flow": ["scroll>virt","virt>dom"], "tag": { "scroll": "scrollTop: 4000", "virt": { "id": "baris 100–111", "en": "rows 100–111" }, "dom": "17 <li>" } },
+    { "on": ["dom"], "tag": { "dom": "height: 400000px" } },
+    { "on": ["data","dom"], "tag": { "data": { "id": "10.000 item", "en": "10,000 items" }, "dom": "17 <li>" } }
+  ]
+}
