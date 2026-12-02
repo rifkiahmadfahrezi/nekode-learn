@@ -45,7 +45,7 @@ npm run dev      # http://localhost:5173
 |---|---|
 | `npm run dev` | Dev server. Edits to `content/` reload instantly. |
 | `npm run check` | Lints all terms. `npm run check -- <slug>` checks one. |
-| `npm run build` | Production build. CI runs this and `check` on every PR. |
+| `npm run build` | Production build. Run it and `check` before opening a PR. |
 
 ## Adding a new term
 
@@ -118,7 +118,7 @@ Types: `content` (terms), `feat`, `fix`, `style`, `refactor`, `docs`, `chore`. U
 1. Fork the repo and create a branch: `content/lazy-loading` or `fix/tag-overlap`.
 2. Make your change, then run `npm run check` and `npm run build`.
 3. Open a PR and fill in the template. For a new term or a visual change, include a screenshot.
-4. CI runs the content check and the build. Both must pass.
+4. Every PR must pass `npm run check` and `npm run build`; reviewers run both.
 5. A maintainer reviews content for accuracy and house style. Expect suggestions on wording; it's how every term ends up sounding like one voice.
 
 By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE), and you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).

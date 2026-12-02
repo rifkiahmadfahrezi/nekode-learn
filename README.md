@@ -60,7 +60,7 @@ src/
   App.svelte             layout, navigation, search, keyboard, theme, fullscreen
   Diagram.svelte         isometric shapes, arrows, moving packets, tags
   style.css              design tokens (light/dark) and all styles
-scripts/check-content.mjs  content linter used by `npm run check` and CI
+scripts/check-content.mjs  content linter used by `npm run check`
 docs/content-guide.md      house style for writing terms
 ```
 

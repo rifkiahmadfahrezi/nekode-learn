@@ -22,7 +22,7 @@ npm run check            # every term
 npm run check -- <slug>  # one term
 ```
 
-Errors break the page and fail CI. Warnings break the house style: fix them, or explain in your pull request why a warning is wrong for your case.
+Errors break the page and block a merge. Warnings break the house style: fix them, or explain in your pull request why a warning is wrong for your case.
 
 ## Frontmatter
 
