@@ -1,0 +1,209 @@
+{
+ "nodes": [
+  {
+   "id": "html",
+   "x": 95,
+   "y": 80,
+   "kind": "code",
+   "label": "HTML"
+  },
+  {
+   "id": "css",
+   "x": 95,
+   "y": 230,
+   "kind": "code",
+   "label": "CSS"
+  },
+  {
+   "id": "js",
+   "x": 95,
+   "y": 380,
+   "kind": "code",
+   "label": "JavaScript"
+  },
+  {
+   "id": "dom",
+   "x": 280,
+   "y": 80,
+   "kind": "data",
+   "label": "DOM"
+  },
+  {
+   "id": "cssom",
+   "x": 280,
+   "y": 230,
+   "kind": "data",
+   "label": "CSSOM"
+  },
+  {
+   "id": "render",
+   "x": 465,
+   "y": 155,
+   "kind": "core",
+   "label": "Render Tree"
+  },
+  {
+   "id": "layout",
+   "x": 665,
+   "y": 80,
+   "kind": "browser",
+   "label": "Layout"
+  },
+  {
+   "id": "paint",
+   "x": 665,
+   "y": 230,
+   "kind": "browser",
+   "label": "Paint"
+  },
+  {
+   "id": "composite",
+   "x": 665,
+   "y": 380,
+   "kind": "browser",
+   "label": "Composite"
+  }
+ ],
+ "edges": [
+  [
+   "html",
+   "dom"
+  ],
+  [
+   "css",
+   "cssom"
+  ],
+  [
+   "js",
+   "dom"
+  ],
+  [
+   "dom",
+   "render"
+  ],
+  [
+   "cssom",
+   "render"
+  ],
+  [
+   "render",
+   "layout"
+  ],
+  [
+   "layout",
+   "paint"
+  ],
+  [
+   "paint",
+   "composite"
+  ]
+ ],
+ "steps": [
+  {
+   "on": [
+    "html",
+    "dom"
+   ],
+   "flow": [
+    "html>dom"
+   ],
+   "tag": {
+    "dom": "body > h1, p"
+   }
+  },
+  {
+   "on": [
+    "css",
+    "cssom"
+   ],
+   "flow": [
+    "css>cssom"
+   ],
+   "tag": {
+    "cssom": "h1 { color }"
+   }
+  },
+  {
+   "on": [
+    "js",
+    "dom"
+   ],
+   "flow": [
+    "js>dom"
+   ],
+   "tag": {
+    "js": "<script>",
+    "dom": {
+     "id": "parser berhenti",
+     "en": "parser paused"
+    }
+   }
+  },
+  {
+   "on": [
+    "dom",
+    "cssom",
+    "render"
+   ],
+   "flow": [
+    "dom>render",
+    "cssom>render"
+   ],
+   "tag": {
+    "render": {
+     "id": "hanya yang tampil",
+     "en": "visible only"
+    }
+   }
+  },
+  {
+   "on": [
+    "render",
+    "layout"
+   ],
+   "flow": [
+    "render>layout"
+   ],
+   "tag": {
+    "layout": "x, y, w, h"
+   }
+  },
+  {
+   "on": [
+    "layout",
+    "paint",
+    "composite"
+   ],
+   "flow": [
+    "layout>paint",
+    "paint>composite"
+   ],
+   "tag": {
+    "paint": {
+     "id": "piksel",
+     "en": "pixels"
+    },
+    "composite": {
+     "id": "layer ke GPU",
+     "en": "layers to GPU"
+    }
+   }
+  },
+  {
+   "on": [
+    "layout",
+    "composite"
+   ],
+   "tag": {
+    "layout": {
+     "id": "width: ulangi",
+     "en": "width: redo"
+    },
+    "composite": {
+     "id": "transform: cepat",
+     "en": "transform: fast"
+    }
+   }
+  }
+ ]
+}

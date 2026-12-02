@@ -1,0 +1,46 @@
+name: Bug report
+description: Something on the site doesn't work, looks broken, or a term explains something wrongly.
+title: "fix: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing issues first. For a wrong or unclear explanation, a pull request editing the `.md` file is often quicker.
+
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: The term and step (copy the address from the diagram's bar), or the part of the UI.
+      placeholder: learn.nekode.id/cors?step=3
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 140 on Android, dark mode
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or recording
+      description: Drag files here if the problem is visual.

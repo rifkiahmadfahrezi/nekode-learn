@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    { "id": "keys", "x": 105, "y": 220, "kind": "user", "label": { "id": "Ketikan", "en": "Keystrokes" } },
+    { "id": "deb", "x": 400, "y": 100, "kind": "core", "label": "Debounce" },
+    { "id": "thr", "x": 400, "y": 340, "kind": "core", "label": "Throttle" },
+    { "id": "api", "x": 695, "y": 220, "kind": "server", "label": "API" }
+  ],
+  "edges": [["keys","deb"],["keys","thr"],["deb","api"],["thr","api"],["keys","api"]],
+  "steps": [
+    { "on": ["keys"], "tag": { "keys": { "id": "10 event / detik", "en": "10 events / sec" } } },
+    { "on": ["keys","api"], "flow": ["keys>api"], "tag": { "api": { "id": "10 request", "en": "10 requests" } } },
+    { "on": ["keys","deb"], "flow": ["keys>deb"], "tag": { "deb": { "id": "tunggu 300ms hening", "en": "wait 300ms quiet" } } },
+    { "on": ["deb","api"], "flow": ["deb>api"], "tag": { "api": "1 request" } },
+    { "on": ["keys","thr","api"], "flow": ["keys>thr","thr>api"], "tag": { "thr": { "id": "maks 1 / 300ms", "en": "max 1 / 300ms" }, "api": { "id": "~4 request", "en": "~4 requests" } } },
+    { "on": ["deb","thr"], "tag": { "deb": "search, resize", "thr": "scroll, drag" } }
+  ]
+}

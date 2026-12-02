@@ -1,0 +1,61 @@
+name: New term
+description: Suggest a frontend term to explain, or claim one you want to write.
+title: "content: "
+labels: ["new-term"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the [existing terms](https://learn.nekode.id) and open issues first to avoid duplicates.
+
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      placeholder: Lazy loading
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - How the browser works (browser)
+        - Rendering (render)
+        - Network (network)
+        - Performance (perf)
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: story
+    attributes:
+      label: What should the diagram show?
+      description: |
+        The actors (browser, server, queue…) and what happens between them, step by step.
+        Rough is fine. 4–7 steps is the target.
+      placeholder: |
+        1. Page loads, images below the fold have loading="lazy"
+        2. Browser skips downloading them
+        3. User scrolls, image nears the viewport
+        4. Browser requests the image
+        5. Image appears
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is this term hard to understand without a diagram?
+      description: Optional, but it helps us prioritise.
+
+  - type: checkboxes
+    id: writing
+    attributes:
+      label: Writing it yourself?
+      options:
+        - label: I'd like to write this term (I've read the content guide)
+        - label: I can write the Indonesian version
+        - label: I can write the English version

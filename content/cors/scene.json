@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    { "id": "page", "x": 115, "y": 120, "kind": "user", "label": "app.com" },
+    { "id": "browser", "x": 400, "y": 120, "kind": "browser", "label": "Browser" },
+    { "id": "api", "x": 685, "y": 120, "kind": "server", "label": "api.other.com" },
+    { "id": "console", "x": 400, "y": 340, "kind": "data", "label": "Console" }
+  ],
+  "edges": [["page","browser"],["browser","api"],["browser","console"]],
+  "steps": [
+    { "on": ["page","browser"], "flow": ["page>browser"], "tag": { "page": "fetch(api.other.com)" } },
+    { "on": ["browser"], "tag": { "browser": { "id": "beda origin", "en": "cross-origin" } } },
+    { "on": ["browser","api"], "flow": ["browser>api"], "tag": { "browser": "OPTIONS (preflight)" } },
+    { "on": ["api","browser"], "flow": ["api>browser"], "tag": { "api": "Allow-Origin: app.com" } },
+    { "on": ["page","browser","api"], "flow": ["browser>api","api>browser","browser>page"], "tag": { "page": "200 OK" } },
+    { "on": ["api","browser","console"], "flow": ["api>browser","browser>console"], "tag": { "api": { "id": "header tidak ada", "en": "no header" }, "console": "blocked by CORS" } }
+  ]
+}

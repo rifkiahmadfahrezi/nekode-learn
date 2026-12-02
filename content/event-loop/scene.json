@@ -1,0 +1,20 @@
+{
+  "nodes": [
+    { "id": "script", "x": 120, "y": 80, "kind": "code", "label": "Script" },
+    { "id": "stack", "x": 120, "y": 270, "kind": "core", "label": "Call Stack" },
+    { "id": "webapi", "x": 420, "y": 80, "kind": "browser", "label": "Web APIs" },
+    { "id": "micro", "x": 420, "y": 270, "kind": "queue", "label": { "id": "Antrian\nmicrotask", "en": "Microtask\nqueue" } },
+    { "id": "task", "x": 680, "y": 270, "kind": "queue", "label": { "id": "Antrian\ntask", "en": "Task\nqueue" } },
+    { "id": "loop", "x": 420, "y": 406, "kind": "core", "label": "Event Loop" }
+  ],
+  "edges": [["script","stack"],["stack","webapi"],["webapi","task"],["stack","micro"],["micro","loop"],["task","loop"],["loop","stack"]],
+  "steps": [
+    { "on": ["script","stack"], "flow": ["script>stack"], "tag": { "stack": "log('A')" } },
+    { "on": ["stack","webapi"], "flow": ["stack>webapi"], "tag": { "stack": "setTimeout(cb, 0)", "webapi": "timer 0ms" } },
+    { "on": ["stack","micro"], "flow": ["stack>micro"], "tag": { "stack": "then(p)", "micro": "[p]", "webapi": "timer 0ms" } },
+    { "on": ["webapi","task","stack"], "flow": ["webapi>task"], "tag": { "stack": "log('D')", "micro": "[p]", "task": "[cb]" } },
+    { "on": ["micro","loop","stack"], "flow": ["micro>loop","loop>stack"], "tag": { "stack": "p()", "micro": "[ ]", "task": "[cb]" } },
+    { "on": ["task","loop","stack"], "flow": ["task>loop","loop>stack"], "tag": { "stack": "cb()", "micro": "[ ]", "task": "[ ]" } },
+    { "on": ["script"], "tag": { "script": "A  D  P  C" } }
+  ]
+}

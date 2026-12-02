@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    { "id": "server", "x": 100, "y": 110, "kind": "server", "label": "Server" },
+    { "id": "html", "x": 300, "y": 110, "kind": "data", "label": "HTML" },
+    { "id": "screen", "x": 520, "y": 110, "kind": "browser", "label": { "id": "Layar", "en": "Screen" } },
+    { "id": "bundle", "x": 300, "y": 330, "kind": "code", "label": "JS bundle" },
+    { "id": "hydrate", "x": 520, "y": 330, "kind": "core", "label": "Hydrate" },
+    { "id": "user", "x": 710, "y": 220, "kind": "user", "label": { "id": "Pengguna", "en": "User" } }
+  ],
+  "edges": [["server","html"],["html","screen"],["server","bundle"],["bundle","hydrate"],["hydrate","screen"],["user","screen"]],
+  "steps": [
+    { "on": ["server","html"], "flow": ["server>html"], "tag": { "html": "<button>+1</button>" } },
+    { "on": ["html","screen"], "flow": ["html>screen"], "tag": { "screen": { "id": "sudah terlihat", "en": "visible" } } },
+    { "on": ["user","screen"], "flow": ["user>screen"], "tag": { "user": "click", "screen": { "id": "belum bereaksi", "en": "no response" } } },
+    { "on": ["server","bundle","hydrate"], "flow": ["server>bundle","bundle>hydrate"], "tag": { "bundle": "app.js 180 KB" } },
+    { "on": ["hydrate","screen","user"], "flow": ["hydrate>screen","user>screen"], "tag": { "hydrate": "addEventListener", "screen": { "id": "interaktif", "en": "interactive" } } },
+    { "on": ["hydrate","html"], "tag": { "html": "<p>10:00</p>", "hydrate": "<p>10:01</p>" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "learn-content",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "bikin istilah baru buat nekode/learn tentang lazy loading gambar (loading=\"lazy\" + IntersectionObserver), kategori performa",
+      "expected_output": "content/lazy-loading/{scene.json,id.md,en.md}; 4-7 steps; category perf; next free order; checker clean; house voice (kamu, English terms kept, short headings).",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "tambah konten CSP (Content Security Policy) di nekode/learn, jelasin gimana browser blokir inline script yang disuntik attacker",
+      "expected_output": "content/csp/ with server/browser/code/data kinds chosen by role, flows only for travelling things, tags for header values, one callout max per step.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "konten debounce-throttle kurang konsisten sama yang lain, tolong rapikan bahasa dan scene-nya biar sesuai gaya nekode/learn",
+      "expected_output": "Edits existing content/debounce-throttle in place, keeps slug/order/step meaning, fixes only real inconsistencies, checker clean, id/en still in sync.",
+      "files": ["content/debounce-throttle"]
+    }
+  ]
+}

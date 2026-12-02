@@ -1,0 +1,9 @@
+node_modules
+dist
+
+# local agent tooling (reinstall from skills-lock.json); the project's own skill lives in .claude/skills/learn-content
+.agents/
+.claude/skills/impeccable
+.claude/skills/improve-animations
+.claude/settings.local.json
+.impeccable/

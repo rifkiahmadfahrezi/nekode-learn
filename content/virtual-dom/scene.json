@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    { "id": "state", "x": 90, "y": 220, "kind": "user", "label": "State" },
+    { "id": "render", "x": 250, "y": 220, "kind": "code", "label": { "id": "Fungsi\nrender", "en": "Render\nfunction" } },
+    { "id": "vnew", "x": 410, "y": 110, "kind": "data", "label": { "id": "VDOM baru", "en": "New VDOM" } },
+    { "id": "vold", "x": 410, "y": 330, "kind": "data", "label": { "id": "VDOM lama", "en": "Old VDOM" } },
+    { "id": "diff", "x": 570, "y": 220, "kind": "core", "label": "Diff" },
+    { "id": "dom", "x": 720, "y": 220, "kind": "browser", "label": { "id": "DOM asli", "en": "Real DOM" } }
+  ],
+  "edges": [["state","render"],["render","vnew"],["vnew","diff"],["vold","diff"],["diff","dom"]],
+  "steps": [
+    { "on": ["state"], "tag": { "state": "count: 0 → 1" } },
+    { "on": ["state","render","vnew"], "flow": ["state>render","render>vnew"], "tag": { "vnew": "<p>1</p>" } },
+    { "on": ["vold","vnew"], "tag": { "vnew": "<p>1</p>", "vold": "<p>0</p>" } },
+    { "on": ["vnew","vold","diff"], "flow": ["vnew>diff","vold>diff"], "tag": { "diff": { "id": "1 teks berubah", "en": "1 text changed" } } },
+    { "on": ["diff","dom"], "flow": ["diff>dom"], "tag": { "dom": "textContent = 1" } },
+    { "on": ["vold"], "tag": { "vold": "<p>1</p>" } }
+  ]
+}
