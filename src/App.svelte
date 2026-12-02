@@ -3,7 +3,7 @@
   import Diagram from './Diagram.svelte'
   import { fly } from 'svelte/transition'
   import { expoOut } from 'svelte/easing'
-  import { tick } from 'svelte'
+  import { tick, untrack } from 'svelte'
 
   let lang = $state(localStorage.lang || (navigator.language.startsWith('id') ? 'id' : 'en'))
   let hash = $state(location.hash)
@@ -85,6 +85,17 @@
   let dark = $state(sysDark())
   darkMq.addEventListener('change', () => (dark = sysDark()))
   $effect(() => document.documentElement.toggleAttribute('data-dark', dark))
+  // --- sidebar categories: each can be collapsed; closed ones are remembered ---
+  let shut = $state((() => { try { return JSON.parse(localStorage.shut || '[]') } catch { return [] } })())
+  function flipCat(c) {
+    shut = shut.includes(c) ? shut.filter((x) => x !== c) : [...shut, c]
+    try { localStorage.shut = JSON.stringify(shut) } catch {}
+  }
+  // opening a term inside a collapsed category (link, search, Next) opens that category
+  $effect(() => {
+    const c = T.id.category // tracks only the current term, so collapsing its own category still works
+    untrack(() => shut.includes(c) && flipCat(c))
+  })
   // --- sidebar: can be hidden to give the diagram and panel more room; choice is remembered ---
   let navOpen = $state(localStorage.nav !== 'closed')
   function flipNav() {
@@ -160,10 +171,13 @@
   <nav id="nav" aria-label={u.nav} hidden={!navOpen}>
     <label class="search"><span class="sr">{u.search}</span><input type="search" placeholder={u.filter} bind:value={q} autocomplete="off" /></label>
     {#each groups as [c, xs]}
-      <h2>{u.cats[c]}</h2>
-      <ul>
+      {@const open = !!q || !shut.includes(c)}
+      <h2><button aria-expanded={open} aria-controls="cat-{c}" onclick={() => flipCat(c)}>
+        <svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" /></svg>{u.cats[c]}
+      </button></h2>
+      <ul class="tree" id="cat-{c}" hidden={!open}>
         {#each xs as x (x.slug)}
-          <li><a href="#/{x.slug}" aria-current={x === T ? 'page' : undefined}><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9A6.5 6.5 0 0 1 9 2.5" /></svg>{doc(x, lang).title}</a></li>
+          <li><a href="#/{x.slug}" aria-current={x === T ? 'page' : undefined}>{doc(x, lang).title}</a></li>
         {/each}
       </ul>
     {:else}
@@ -242,7 +256,6 @@
     {#each hits as x, i (x.slug)}
       <!-- svelte-ignore a11y_click_events_have_key_events (keyboard lives on the combobox input via aria-activedescendant) -->
       <li id="hit-{i}" role="option" aria-selected={i === act} onclick={() => pick(x)} onmousemove={() => (act = i)}>
-        <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9A6.5 6.5 0 0 1 9 2.5" /></svg>
         <span class="t"><b>{doc(x, lang).title}</b><small>{u.cats[doc(x, lang).category]}</small></span>
       </li>
     {:else}
