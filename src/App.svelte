@@ -163,7 +163,7 @@
       <h2>{u.cats[c]}</h2>
       <ul>
         {#each xs as x (x.slug)}
-          <li><a href="#/{x.slug}" aria-current={x === T ? 'page' : undefined}><span class="num">{list.indexOf(x) + 1}</span>{doc(x, lang).title}</a></li>
+          <li><a href="#/{x.slug}" aria-current={x === T ? 'page' : undefined}><svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9A6.5 6.5 0 0 1 9 2.5" /></svg>{doc(x, lang).title}</a></li>
         {/each}
       </ul>
     {:else}
@@ -242,7 +242,7 @@
     {#each hits as x, i (x.slug)}
       <!-- svelte-ignore a11y_click_events_have_key_events (keyboard lives on the combobox input via aria-activedescendant) -->
       <li id="hit-{i}" role="option" aria-selected={i === act} onclick={() => pick(x)} onmousemove={() => (act = i)}>
-        <span class="num">{list.indexOf(x) + 1}</span>
+        <svg class="mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9A6.5 6.5 0 0 1 9 2.5" /></svg>
         <span class="t"><b>{doc(x, lang).title}</b><small>{u.cats[doc(x, lang).category]}</small></span>
       </li>
     {:else}

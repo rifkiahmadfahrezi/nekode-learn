@@ -57,7 +57,7 @@ button, input { font: inherit; color: inherit; }
 .finder ul { list-style: none; margin: 0; padding: 6px; max-height: min(420px, 60vh); overflow-y: auto; }
 .finder li[role='option'] { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 8px; cursor: pointer; }
 .finder li[aria-selected='true'] { background: var(--ink); color: var(--on-ink); }
-.finder li[aria-selected='true'] .num { color: var(--brand); }
+.finder li[aria-selected='true'] .mark { color: var(--brand); }
 .finder li[aria-selected='true'] small { color: inherit; opacity: 0.7; }
 .finder .t { display: flex; flex-direction: column; gap: 2px; }
 .finder small { color: var(--muted); font-size: 13px; }
@@ -94,8 +94,9 @@ nav a {
 nav a:hover { background: var(--hover); }
 nav a[aria-current='page'] { background: var(--ink); color: var(--on-ink); }
 /* term number in reading order, continuous across categories */
-.num { flex: none; width: 2ch; text-align: right; font: 700 13px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--muted); }
-nav a[aria-current='page'] .num { color: var(--brand); }
+.mark { flex: none; width: 14px; height: 14px; color: var(--muted); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; transition: color .15s, transform .3s; }
+nav a:hover .mark { transform: rotate(45deg); }
+nav a[aria-current='page'] .mark { color: var(--brand); transform: rotate(90deg); }
 .empty { color: var(--muted); font-size: 15px; }
 
 /* term head */

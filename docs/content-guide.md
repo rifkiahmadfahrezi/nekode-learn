@@ -30,7 +30,7 @@ Errors break the page and block a merge. Warnings break the house style: fix the
 ---
 title: CORS
 category: network        # browser | render | network | perf
-order: 5                 # reading order; it is also the number shown in the sidebar
+order: 5                 # reading order within its category in the sidebar
 summary: Aturan browser yang menentukan kapan halaman dari satu origin boleh membaca respons dari origin lain.
 ---
 ```
