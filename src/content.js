@@ -36,7 +36,11 @@ for (const [p, raw] of Object.entries(mdFiles)) {
   ;(terms[slug] ??= { slug })[lang] = parse(raw)
 }
 for (const [p, scene] of Object.entries(sceneFiles)) terms[p.split('/')[2]].scene = scene
-export const list = Object.values(terms).sort((a, b) => a.id.order - b.id.order)
+// Sidebar groups by category, so reading order (and the Next button) follows the groups:
+// categories in the order of their first term, then terms by `order` within each.
+const byOrder = Object.values(terms).sort((a, b) => a.id.order - b.id.order)
+const cats = [...new Set(byOrder.map((x) => x.id.category))]
+export const list = byOrder.sort((a, b) => cats.indexOf(a.id.category) - cats.indexOf(b.id.category) || a.id.order - b.id.order)
 for (const x of list)
   for (const l of ['id', 'en'])
     if (x[l].steps.length !== x.scene.steps.length) console.warn(`${x.slug}/${l}.md has ${x[l].steps.length} steps, scene has ${x.scene.steps.length}`)
