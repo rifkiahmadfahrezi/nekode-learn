@@ -83,7 +83,7 @@ button, input { font: inherit; color: inherit; }
 
 /* nav */
 nav { position: sticky; top: 92px; }
-nav h2 { margin: 18px 0 4px; }
+nav h2 { margin: 18px 0 2px; }
 nav .search + h2 { margin-top: 0; }
 nav h2 button {
   display: flex; align-items: center; gap: 6px; width: calc(100% + 20px); margin: 0 -10px; padding: 5px 10px;
@@ -94,16 +94,23 @@ nav h2 button:hover { background: var(--hover); color: var(--ink); }
 .chev { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
 nav h2 button[aria-expanded='true'] .chev { transform: rotate(90deg); }
 nav ul { list-style: none; margin: 0; padding: 0; }
-/* tree: a vertical trunk under the category, a rounded branch (╰) into each term */
+/* tree: a trunk from the category chevron down, a rounded branch (╰) into each term.
+   The path from the category to the current term is drawn in the brand colour. */
 .tree { margin-left: 6px; }
 .tree li { position: relative; padding-left: 18px; }
-.tree li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1.5px solid var(--line); }
-.tree li:last-child::before { bottom: auto; height: 50%; }
+.tree li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1.5px; background: var(--line); }
+.tree li:first-child::before { top: -6px; } /* reach up to the chevron */
+.tree li:last-child::before { bottom: calc(50% - 1px); }
 .tree li::after {
   content: ''; position: absolute; left: 0; top: calc(50% - 8px); width: 10px; height: 8px;
   border: 1.5px solid var(--line); border-top: 0; border-right: 0; border-bottom-left-radius: 8px;
 }
+.tree li:has(~ li [aria-current='page'])::before { background: var(--brand); }
+.tree li:has(~ li [aria-current='page'])::after { border-left-color: var(--brand); }
+.tree li:has([aria-current='page'])::before { background: linear-gradient(var(--brand) 0 calc(50% - 4px), var(--line) 0); }
+.tree li:last-child:has([aria-current='page'])::before { background: var(--brand); }
 .tree li:has([aria-current='page'])::after { border-color: var(--brand); }
+nav h2:has(+ .tree [aria-current='page']) .chev { color: var(--brand); }
 nav a {
   display: flex; align-items: center; gap: 10px; padding: 7px 10px;
   border-radius: 8px; color: var(--ink); text-decoration: none;
